@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-234343-3274-GurvichKrncVyalyiTotalAmoebaConfinement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H$ be a finite simple tree, $m\\colon V(H)\\to\\mathbb{N}$ a vertex multiplicity function, and $\\ell\\in\\mathbb{N}$ an extension length. Set $A=(H,m)$ and $k=\\sum_{v\\in V(H)}m(v)$. If the maximum degree satisfies $\\Delta(H)>k+2$, then $A$ is totally confined for $\\ell$-growth. That is, every finite tree $T$ containing a copy of $A$ embeds in a finite tree $S$ that contains a copy of $A$ and in which every copy of $A$ is dead.",
+          "title": "Gurvich–Krnc–Vyalyi Conjecture 1 on total confinement of amoebas",
+          "value": "The conjecture asks whether a degree bound alone guarantees that any finite starting tree can be contained in a finite tree where every copy has room for all its extensions of the prescribed length."
+        },
+        "zh": {
+          "statement": "设 $H$ 为有限简单树，$m\\colon V(H)\\to\\mathbb{N}$ 为顶点重数函数，$\\ell\\in\\mathbb{N}$ 为延伸长度。令 $A=(H,m)$，$k=\\sum_{v\\in V(H)}m(v)$。若最大度满足 $\\Delta(H)>k+2$，则 $A$ 在 $\\ell$-增长下完全围限。也就是说，对每棵含有 $A$ 的一个副本的有限树 $T$，都存在一棵包含 $T$ 的副本的有限树 $S$，使得 $S$ 含有 $A$ 的副本，且其中 $A$ 的每个副本都是死亡的。",
+          "title": "Gurvich–Krnc–Vyalyi 猜想 1（变形虫的完全围限）",
+          "value": "此猜想问，仅凭这一最大度条件，能否将任意有限初始树嵌入另一棵有限树，使其中每个副本都有空间同时容纳指定长度的所有延伸路径。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir Gurvich",
+          "Matjaž Krnc",
+          "Mikhail Vyalyi"
+        ],
+        "locator": "arXiv:2401.07484v2, §3.1, Conjecture 1, printed and PDF p. 11, immediately after Corollary 12.",
+        "path": "README.md",
+        "prior_credit": "Gurvich, Krnc, and Vyalyi posed Conjecture 1. Their Corollary 12 gives mortality for 1-extensions under the degree threshold in §3.1. Theorem 4 relates total confinement to mortality with respect to every initial tree. TrureTuring proves the full finite-tree conjecture in D5.S3.Combinatorics.Graph.Walks.AmoebaConfinement.total_confinement at b253d330cf4d798996da941c53ba792e34f46e40.",
+        "revision": "665d2c32416a84afa55ee9bbf54a3f20769eec34",
+        "sha256": "528d8f07b23e299e0076b562d291b82428a58947d6d902f7668741a3d2d84a76"
+      },
+      "state": "preparing",
+      "target_digest": "323c60541732f71cee052880d20d9093a87ea8743c4f0ff90f042e124ed3d556"
+    }
+  }
 }
