@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Values m(v)=0, the identically zero multiplicity, and l=0 are all included. A one-vertex tree has degree zero and fails the strict bound.",
+      "clause": "finite-tree-and-parameters",
+      "conclusion": "For every choice of H, m and l, the strict degree hypothesis implies total confinement of that same amoeba at that length.",
+      "definitions": "The pair A is represented by the separate graph H and function m. The finite host record carries its vertex type, Fintype instance, graph and tree property.",
+      "dependencies": "Mathlib supplies Fintype, SimpleGraph and IsTree. The finite host structure supplies these same data for the trees used below.",
+      "hypotheses": "Fintype V makes the vertex set finite and H.IsTree requires connectedness and acyclicity. Both m(v) and l are natural numbers.",
+      "nonvacuity": "A star with four leaves and exactly one root occurrence has maximum degree four and satisfies 4 > 1 + 2 at each length.",
+      "quantifiers": "The binders range over every finite vertex type, simple tree on it, multiplicity function, and natural extension length.",
+      "scope_and_credit": "Section 2 defines ordinary amoebas by multiplicities, and Section 3.1 states Conjecture 1 for any extension parameter. Gurvich, Krnc and Vyalyi pose it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With k=0 the bound is still strictly greater than two. At Δ(H)=k+2 the antecedent fails.",
+      "clause": "root-count-and-strict-degree",
+      "conclusion": "The degree inequality is the antecedent of the implication to TotallyConfined H m l, exactly the direction asked in Conjecture 1.",
+      "definitions": "The finite sum counts all root occurrences, with a vertex of multiplicity r contributing r. H.maxDegree is the maximum vertex degree of H.",
+      "dependencies": "The finite vertex instance gives a finite sum, arithmetic is over naturals, and Mathlib supplies maximum degree for the pattern graph.",
+      "hypotheses": "Lean requires (∑ v, m v) + 2 < H.maxDegree, the strict form of the displayed inequality with its sides reversed.",
+      "nonvacuity": "A star with five leaves and multiplicity two on one vertex has k=2 and Δ(H)=5, so the antecedent can hold with repeated roots.",
+      "quantifiers": "The sum runs over all vertices of the universally quantified pattern tree. The degree bound is evaluated for each choice of multiplicity function.",
+      "scope_and_credit": "Conjecture 1 on p. 11 uses k+2 and arbitrary length. The neighboring Corollary 12 uses k+1 in the section on length-one mortality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Symmetries of H can give the same decorated image or distinct placements. Quantifying over the maps handles both, including vertices with zero multiplicity.",
+      "clause": "transported-copies",
+      "conclusion": "An extension realizes the prescribed multiplicity assignment on the same copy. Different isomorphisms can assign the multiplicities to different vertices.",
+      "definitions": "Copy is an adjacency-preserving vertex injection. Between trees its image is a subtree, and unique paths ensure that adjacency between image vertices reflects adjacency of H.",
+      "dependencies": "SimpleGraph.Copy supplies injectivity, adjacency preservation and composition. HasExtension pins the original vertices of the extension to c.",
+      "hypotheses": "The graph H and the host are trees in the target. The value m(v) is attached at c(v), fixed by the agreement e (.inl v) = c v.",
+      "nonvacuity": "An identity copy exists in H. Any copy of H in a finite tree can acquire an extension by grafting all arms at its image vertices.",
+      "quantifiers": "The map c is a copy of H into G. The later universal copy quantifier ranges over every such map and thus every transported placement.",
+      "scope_and_credit": "The p. 3 definition transports the root function along the corresponding isomorphism. The target represents each placement through its copy map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 is empty, so l=0 adds no vertices or edges. At m(v)=0 that vertex contributes no arms, and when all multiplicities vanish the extension is just H.",
+      "clause": "simultaneous-extension-paths",
+      "conclusion": "Each path has l edges. Vertices after the attached endpoint are outside the pattern copy and mutually distinct across all arms and distances.",
+      "definitions": "The right summand is indexed by vertex, root occurrence and distance index. The first new vertex attaches to v and consecutive positions are adjacent within one arm.",
+      "dependencies": "The disjoint sum, dependent arm indices and Copy in HasExtension encode disjointness and simultaneous realization. Tree acyclicity prevents extra edges between vertices of a connected extension image.",
+      "hypotheses": "The arms have the same fixed length l. The extension is realized by one injective map agreeing with the specified copy on the pattern vertices.",
+      "nonvacuity": "The extension graph can be constructed directly by attaching the indicated finite paths. Grafting fresh paths to the host also gives an eligible containing tree.",
+      "quantifiers": "At each vertex v there are m(v) arm indices and each arm has l new-vertex positions. A single extension embedding realizes the entire family.",
+      "scope_and_credit": "Section 2 on p. 3 attaches m(v) disjoint copies of P with l+1 vertices at each v. The clause covers ordinary path extensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tied minimum edge counts are permitted. If no arms add vertices, G itself is eligible through the identity containment map.",
+      "clause": "minimum-total-edge-growth",
+      "conclusion": "S qualifies precisely when it is an eligible candidate and its total edge count is no greater than the total in any eligible R.",
+      "definitions": "HasExtension m l (i.comp c) places the extension on the image of c. Nat.card of the whole graph edgeSet measures the total number of edges.",
+      "dependencies": "MinimumGrowth uses finite Host records, Copy.comp, HasExtension and Nat.card of edgeSet. The original host and patterned copy stay fixed throughout the comparison.",
+      "hypotheses": "The candidate and every competing graph are finite trees, contain G via a copy, and contain an extension aligned with the corresponding image of c.",
+      "nonvacuity": "Attaching fresh paths at the required vertices produces at least one eligible finite tree. The nonempty set of natural edge counts has an attained least value.",
+      "quantifiers": "Given the specified copy c and a containing map i into S, the comparison ranges over every finite host R and every containing map j that extends that copy.",
+      "scope_and_credit": "Section 2 on p. 3 defines growth by the minimal possible number of edges and explicitly allows multiple growths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the extension is already internal to G, the identity candidate gives its edge count as a bound. For finite trees a minimizing containment then covers all vertices and edges.",
+      "clause": "all-minimum-growths-coincide",
+      "conclusion": "Each eligible minimizing containing map has full image and carries exactly the original adjacency relation.",
+      "definitions": "Coincides makes i surjective and reflects adjacency. Together with the injectivity and adjacency preservation in Copy, this makes i an isomorphism onto the host.",
+      "dependencies": "Dead uses MinimumGrowth, and Coincides adds surjectivity and adjacency reflection to the existing Copy map. The minimum is over total finite edge counts.",
+      "hypotheses": "The implication in Dead assumes a minimizing growth of c with its given containing map. That premise includes an extension aligned with c.",
+      "nonvacuity": "A minimizing growth exists because a finite tree with freshly grafted arms is eligible and the total edge counts are natural numbers. Thus the universal test has a candidate.",
+      "quantifiers": "For the specified copy c, Dead tests every finite S and every map i witnessing containment for which MinimumGrowth holds.",
+      "scope_and_credit": "The p. 3 definition requires all growths of the fixed copy to coincide with G. The target states coincidence along the actual containing map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case T=H is included. If m vanishes or l=0, each copy already has its required extension, and the initial T is eligible as the confining witness.",
+      "clause": "total-confinement-for-every-start",
+      "conclusion": "The witness S contains an image of the arbitrary T and a copy of the amoeba. All copies in S are dead at the specified length.",
+      "definitions": "Confining combines admission of a copy with deadness of every copy. TotallyConfined requires a confining host for each eligible initial tree.",
+      "dependencies": "The record Host makes both trees finite, Copy gives containment and admission, and Confining uses the universal Dead definition.",
+      "hypotheses": "T is any finite tree containing H. Each copy of H transports the fixed multiplicity function m to its image, so admission is expressed by Nonempty (Copy H T.graph).",
+      "nonvacuity": "Taking T to be H gives an eligible start via the identity copy. For a general eligible T its embedding in S also transports the copy witnessing eligibility.",
+      "quantifiers": "For every finite initial tree T admitting a copy of H, there exists a finite tree S containing T. Every copy c of H into S satisfies Dead for the same m and l.",
+      "scope_and_credit": "Section 2 on pp. 4–5 defines confinement and total confinement. Conjecture 1 concerns this finite-tree implication. Theorem 4 relates total confinement to mortality for every starting tree.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fc9274846d66757dbe4e08cb8a977d596213eb51276516d948253aad82224cd4",
+  "repository": "lean4human/L4H-20261209-234343-3274-GurvichKrncVyalyiTotalAmoebaConfinement",
+  "reviewer_operation": "site-review-xNGZBI9h1Cd0SBrF1wVOWsldh6gUv2TiDoG3anwFWlw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the whole implication in Conjecture 1, its finite-tree and multiplicity domains, every extension length, the strict maximum-degree bound, and the full definition of total confinement. The pp. 3–5 definitions are traced through the same transported copies, joint arms, all eligible growth candidates, minimum total edge count and coincidence along every minimizing map. The witness for total confinement preserves each eligible starting tree and contains the amoeba while making all its copies dead. The paper leaves Conjecture 1 open in the cited version and credits related results separately.",
+  "source_digest": "528d8f07b23e299e0076b562d291b82428a58947d6d902f7668741a3d2d84a76",
+  "target_id": "proposition"
+}
