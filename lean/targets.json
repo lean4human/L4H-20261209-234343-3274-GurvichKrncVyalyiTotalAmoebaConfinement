@@ -24,6 +24,30 @@
           "value": "此猜想问，仅凭这一最大度条件，能否将任意有限初始树嵌入另一棵有限树，使其中每个副本都有空间同时容纳指定长度的所有延伸路径。"
         }
       },
+      "review": {
+        "boundary_cases": "Multiplicity zero and extension length zero are included. Fin (m v) and Fin l index zero arms or zero new positions as appropriate. The maximum-degree inequality is strict.",
+        "correspondence": {
+          "conclusion": "Every finite tree containing an amoeba copy admits a copy into a finite confining host that contains the amoeba and makes all its copies dead.",
+          "correspondence": "The frozen English statement and assumptions instantiate the paper definitions. The Lean sum and strict comparison give the same antecedent, and the host and copy predicates implement its consequent.",
+          "definitions": "Section 2 on pp. 3–5 defines root multiplicities, transported copies, simultaneous path extensions, minimum-total-edge growths, dead copies, confinement and total confinement.",
+          "hypotheses": "The pattern and all hosts are finite simple trees. The multiplicities and extension length are natural numbers, and the strict antecedent is the root multiplicity sum plus two below the maximum degree.",
+          "reviewer": "site-review-xNGZBI9h1Cd0SBrF1wVOWsldh6gUv2TiDoG3anwFWlw",
+          "scope": "The statement concerns ordinary amoebas in the finite-tree domain. The paper also discusses mortality equivalences, colonies, general-type amoebas and extensions to general graphs.",
+          "source_statement": "Conjecture 1 in arXiv:2401.07484v2, Section 3.1 on p. 11 after Corollary 12, states total confinement for every extension parameter when the maximum degree exceeds the root count plus two."
+        },
+        "dependencies": "The frozen Target.lean imports Mathlib graph and finite sum modules. The source comparison uses the frozen README and the cited pages of arXiv:2401.07484v2.",
+        "domains": "The pattern vertex type has a Fintype instance and the graph is a simple tree. Each initial, confining or competing growth host records the same finite-tree requirements.",
+        "evidence": {
+          "audit_sha256": "1eae391911ca477e5ee123571679f78624f5a1fdb707a640c88fc9632e22e187",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fc9274846d66757dbe4e08cb8a977d596213eb51276516d948253aad82224cd4"
+        },
+        "nonvacuity": "The degree premise is satisfiable, for example by a four-leaf star with one root occurrence. The identity makes H an eligible initial tree, and fresh arm attachments give growth candidates.",
+        "preparer": "site-publication-665d2c32416a84afa55ee9bbf54a3f20769eec34",
+        "reviewer": "site-review-xNGZBI9h1Cd0SBrF1wVOWsldh6gUv2TiDoG3anwFWlw",
+        "source_sha256": "528d8f07b23e299e0076b562d291b82428a58947d6d902f7668741a3d2d84a76",
+        "target_digest": "323c60541732f71cee052880d20d9093a87ea8743c4f0ff90f042e124ed3d556"
+      },
       "source": {
         "authors": [
           "Vladimir Gurvich",
@@ -36,7 +60,7 @@
         "revision": "665d2c32416a84afa55ee9bbf54a3f20769eec34",
         "sha256": "528d8f07b23e299e0076b562d291b82428a58947d6d902f7668741a3d2d84a76"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "323c60541732f71cee052880d20d9093a87ea8743c4f0ff90f042e124ed3d556"
     }
   }
