@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H$ be a finite simple tree, $m\\colon V(H)\\to\\mathbb{N}$ a vertex multiplicity function, and $\\ell\\in\\mathbb{N}$ an extension length. Set $A=(H,m)$",
+      "id": "finite-tree-and-parameters",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] (H : SimpleGraph V) (_hH : H.IsTree) (m : V → ℕ) (l : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $k=\\sum_{v\\in V(H)}m(v)$. If the maximum degree satisfies $\\Delta(H)>k+2$, then $A$ is totally confined for $\\ell$-growth.",
+      "id": "root-count-and-strict-degree",
+      "lean_fragment": "    (∑ v, m v) + 2 < H.maxDegree → GurvichKrncVyalyi.TotallyConfined H m l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy of $A$ in a tree $G$ consists of a subtree isomorphic to $H$ with the multiplicities transported by the isomorphism.",
+      "id": "transported-copies",
+      "lean_fragment": "def GurvichKrncVyalyi.HasExtension {V W : Type} {H : SimpleGraph V} {G : SimpleGraph W}\n    (m : V → ℕ) (l : ℕ) (c : Copy H G) : Prop :=\n  ∃ e : Copy (GurvichKrncVyalyi.extensionGraph H m l) G, ∀ v, e (.inl v) = c v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy of $A$ in a tree $G$ consists of a subtree isomorphic to $H$ with the multiplicities transported by the isomorphism. At each vertex of this copy, attach the prescribed number of paths of $\\ell$ edges, identifying one endpoint of each path with that vertex. All other path vertices are distinct from each other and lie outside the copy, so the arms are realized simultaneously.",
+      "id": "simultaneous-extension-paths",
+      "lean_fragment": "abbrev GurvichKrncVyalyi.ExtensionVertex {V : Type} (m : V → ℕ) (l : ℕ) :=\n  V ⊕ (Σ v : V, Fin (m v) × Fin l)\n\n/-- The ordinary extension has exactly `m v` arms of `l` edges at each `v`. -/\ndef GurvichKrncVyalyi.extensionGraph {V : Type} (H : SimpleGraph V) (m : V → ℕ) (l : ℕ) :\n    SimpleGraph (GurvichKrncVyalyi.ExtensionVertex m l) where\n  Adj x y := match x, y with\n    | .inl v, .inl w => H.Adj v w\n    | .inl v, .inr a => v = a.1 ∧ a.2.2.val = 0\n    | .inr a, .inl v => v = a.1 ∧ a.2.2.val = 0\n    | .inr a, .inr b =>\n        a.1 = b.1 ∧ a.2.1.val = b.2.1.val ∧\n          (a.2.2.val + 1 = b.2.2.val ∨ b.2.2.val + 1 = a.2.2.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An $\\ell$-growth of a specified copy in $G$ is a finite tree containing $G$ and such an extension of that same copy, with the smallest total edge count among all such trees.",
+      "id": "minimum-total-edge-growth",
+      "lean_fragment": "def GurvichKrncVyalyi.MinimumGrowth {V : Type} {H : SimpleGraph V} (m : V → ℕ) (l : ℕ)\n    {G : GurvichKrncVyalyi.Host} (c : Copy H G.graph) {S : GurvichKrncVyalyi.Host} (i : Copy G.graph S.graph) : Prop :=\n  GurvichKrncVyalyi.HasExtension m l (i.comp c) ∧\n    ∀ (R : GurvichKrncVyalyi.Host) (j : Copy G.graph R.graph), GurvichKrncVyalyi.HasExtension m l (j.comp c) →\n      Nat.card S.graph.edgeSet ≤ Nat.card R.graph.edgeSet",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy is dead if every minimizing growth coincides with $G$ under its containing map.",
+      "id": "all-minimum-growths-coincide",
+      "lean_fragment": "def GurvichKrncVyalyi.Coincides {G S : GurvichKrncVyalyi.Host} (i : Copy G.graph S.graph) : Prop :=\n  Function.Surjective i ∧ ∀ x y, S.graph.Adj (i x) (i y) → G.graph.Adj x y\n\n/-- A growth minimizes the total edge count among all finite containing trees\nrealizing the extension of the specified copy. -/\ndef GurvichKrncVyalyi.MinimumGrowth {V : Type} {H : SimpleGraph V} (m : V → ℕ) (l : ℕ)\n    {G : GurvichKrncVyalyi.Host} (c : Copy H G.graph) {S : GurvichKrncVyalyi.Host} (i : Copy G.graph S.graph) : Prop :=\n  GurvichKrncVyalyi.HasExtension m l (i.comp c) ∧\n    ∀ (R : GurvichKrncVyalyi.Host) (j : Copy G.graph R.graph), GurvichKrncVyalyi.HasExtension m l (j.comp c) →\n      Nat.card S.graph.edgeSet ≤ Nat.card R.graph.edgeSet\n\n/-- Deadness quantifies over every minimum growth, with its containing map. -/\ndef GurvichKrncVyalyi.Dead {V : Type} {H : SimpleGraph V} (m : V → ℕ) (l : ℕ)\n    {G : GurvichKrncVyalyi.Host} (c : Copy H G.graph) : Prop :=\n  ∀ (S : GurvichKrncVyalyi.Host) (i : Copy G.graph S.graph), GurvichKrncVyalyi.MinimumGrowth m l c i → GurvichKrncVyalyi.Coincides i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every finite tree $T$ containing a copy of $A$ embeds in a finite tree $S$ that contains a copy of $A$ and in which every copy of $A$ is dead.",
+      "id": "total-confinement-for-every-start",
+      "lean_fragment": "def GurvichKrncVyalyi.Confining {V : Type} (H : SimpleGraph V) (m : V → ℕ) (l : ℕ) (S : GurvichKrncVyalyi.Host) : Prop :=\n  Nonempty (Copy H S.graph) ∧ ∀ c : Copy H S.graph, GurvichKrncVyalyi.Dead m l c\n\n/-- Total confinement preserves each arbitrary initial finite tree by a copy. -/\ndef GurvichKrncVyalyi.TotallyConfined {V : Type} (H : SimpleGraph V) (m : V → ℕ) (l : ℕ) : Prop :=\n  ∀ (T : GurvichKrncVyalyi.Host), Nonempty (Copy H T.graph) →\n    ∃ S : GurvichKrncVyalyi.Host, Nonempty (Copy T.graph S.graph) ∧ GurvichKrncVyalyi.Confining H m l S",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-665d2c32416a84afa55ee9bbf54a3f20769eec34",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes simultaneous extension paths, growths minimizing the total edge count, and confinement of every transported copy in a finite tree that contains the arbitrary start.",
+      "credit": "Vladimir Gurvich, Matjaž Krnc, and Mikhail Vyalyi posed Conjecture 1 in Section 3.1 of Growing Trees and Amoebas’ Replications. Theorem 4 and Corollary 12 give related results. TrureTuring subsequently proved the finite-tree statement.",
+      "motivation": "The conjecture asks when a degree bound guarantees that every eligible starting tree can be embedded in a finite tree where every amoeba copy has room for all of its prescribed paths.",
+      "statement": "Let $H$ be a finite simple tree, $m\\colon V(H)\\to\\mathbb{N}$ a vertex multiplicity function, and $\\ell\\in\\mathbb{N}$ an extension length. Set $A=(H,m)$ and $k=\\sum_{v\\in V(H)}m(v)$. If the maximum degree satisfies $\\Delta(H)>k+2$, then $A$ is totally confined for $\\ell$-growth. That is, every finite tree $T$ containing a copy of $A$ embeds in a finite tree $S$ that contains a copy of $A$ and in which every copy of $A$ is dead.",
+      "title": "Gurvich–Krnc–Vyalyi Conjecture 1 on total confinement of amoebas"
+    },
+    "zh": {
+      "contribution": "形式化明确了同时实现的延伸路径、按宿主树总边数取最小的增长，以及保留任意初始树并围限所有重数布置下的副本这一结论。",
+      "credit": "Vladimir Gurvich、Matjaž Krnc 与 Mikhail Vyalyi 在《Growing Trees and Amoebas’ Replications》第 3.1 节提出猜想 1。论文定理 4 与推论 12 给出相关结果。该命题的有限树形式后来由 TrureTuring 证明。",
+      "motivation": "此猜想问最大度条件能否保证任意含有变形虫副本的有限初始树都可嵌入一棵有限树，使每个副本都有空间同时容纳规定的延伸路径。",
+      "statement": "设 $H$ 为有限简单树，$m\\colon V(H)\\to\\mathbb{N}$ 为顶点重数函数，$\\ell\\in\\mathbb{N}$ 为延伸长度。令 $A=(H,m)$，$k=\\sum_{v\\in V(H)}m(v)$。若最大度满足 $\\Delta(H)>k+2$，则 $A$ 在 $\\ell$-增长下完全围限。也就是说，对每棵含有 $A$ 的一个副本的有限树 $T$，都存在一棵包含 $T$ 的副本的有限树 $S$，使得 $S$ 含有 $A$ 的副本，且其中 $A$ 的每个副本都是死亡的。",
+      "title": "Gurvich–Krnc–Vyalyi 猜想 1（变形虫的完全围限）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-234343-3274-GurvichKrncVyalyiTotalAmoebaConfinement",
+  "review_scope": {
+    "boundary_cases": "Multiplicity zero and extension length zero are included. Fin (m v) and Fin l index zero arms or zero new positions as appropriate. The maximum-degree inequality is strict.",
+    "correspondence": {
+      "conclusion": "Every finite tree containing an amoeba copy admits a copy into a finite confining host that contains the amoeba and makes all its copies dead.",
+      "correspondence": "The frozen English statement and assumptions instantiate the paper definitions. The Lean sum and strict comparison give the same antecedent, and the host and copy predicates implement its consequent.",
+      "definitions": "Section 2 on pp. 3–5 defines root multiplicities, transported copies, simultaneous path extensions, minimum-total-edge growths, dead copies, confinement and total confinement.",
+      "hypotheses": "The pattern and all hosts are finite simple trees. The multiplicities and extension length are natural numbers, and the strict antecedent is the root multiplicity sum plus two below the maximum degree.",
+      "reviewer": "site-review-xNGZBI9h1Cd0SBrF1wVOWsldh6gUv2TiDoG3anwFWlw",
+      "scope": "The statement concerns ordinary amoebas in the finite-tree domain. The paper also discusses mortality equivalences, colonies, general-type amoebas and extensions to general graphs.",
+      "source_statement": "Conjecture 1 in arXiv:2401.07484v2, Section 3.1 on p. 11 after Corollary 12, states total confinement for every extension parameter when the maximum degree exceeds the root count plus two."
+    },
+    "dependencies": "The frozen Target.lean imports Mathlib graph and finite sum modules. The source comparison uses the frozen README and the cited pages of arXiv:2401.07484v2.",
+    "domains": "The pattern vertex type has a Fintype instance and the graph is a simple tree. Each initial, confining or competing growth host records the same finite-tree requirements.",
+    "nonvacuity": "The degree premise is satisfiable, for example by a four-leaf star with one root occurrence. The identity makes H an eligible initial tree, and fresh arm attachments give growth candidates.",
+    "preparer": "site-publication-665d2c32416a84afa55ee9bbf54a3f20769eec34",
+    "reviewer": "site-review-xNGZBI9h1Cd0SBrF1wVOWsldh6gUv2TiDoG3anwFWlw",
+    "source_sha256": "528d8f07b23e299e0076b562d291b82428a58947d6d902f7668741a3d2d84a76",
+    "target_digest": "323c60541732f71cee052880d20d9093a87ea8743c4f0ff90f042e124ed3d556"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Gurvich",
+      "Matjaž Krnc",
+      "Mikhail Vyalyi"
+    ],
+    "locator": "arXiv:2401.07484v2, §3.1, Conjecture 1, printed and PDF p. 11, immediately after Corollary 12.",
+    "path": "README.md",
+    "prior_credit": "Gurvich, Krnc, and Vyalyi posed Conjecture 1. Their Corollary 12 gives mortality for 1-extensions under the degree threshold in §3.1. Theorem 4 relates total confinement to mortality with respect to every initial tree. TrureTuring proves the full finite-tree conjecture in D5.S3.Combinatorics.Graph.Walks.AmoebaConfinement.total_confinement at b253d330cf4d798996da941c53ba792e34f46e40.",
+    "revision": "665d2c32416a84afa55ee9bbf54a3f20769eec34",
+    "sha256": "528d8f07b23e299e0076b562d291b82428a58947d6d902f7668741a3d2d84a76"
+  },
+  "source_digest": "528d8f07b23e299e0076b562d291b82428a58947d6d902f7668741a3d2d84a76",
+  "sources": {
+    "README.md": {
+      "sha256": "528d8f07b23e299e0076b562d291b82428a58947d6d902f7668741a3d2d84a76"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Copy\nimport Mathlib.Order.Interval.Finset.Nat\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nopen SimpleGraph\nopen Classical\nopen scoped BigOperators\n\n/-- A finite simple undirected tree, with its actual finite vertex type. -/\nstructure GurvichKrncVyalyi.Host where\n  Vertex : Type\n  fintype : Fintype Vertex\n  graph : SimpleGraph Vertex\n  tree : graph.IsTree\n\n/-- New vertices are indexed by root, root occurrence, and distance minus one. -/\nabbrev GurvichKrncVyalyi.ExtensionVertex {V : Type} (m : V → ℕ) (l : ℕ) :=\n  V ⊕ (Σ v : V, Fin (m v) × Fin l)\n\n/-- The ordinary extension has exactly `m v` arms of `l` edges at each `v`. -/\ndef GurvichKrncVyalyi.extensionGraph {V : Type} (H : SimpleGraph V) (m : V → ℕ) (l : ℕ) :\n    SimpleGraph (GurvichKrncVyalyi.ExtensionVertex m l) where\n  Adj x y := match x, y with\n    | .inl v, .inl w => H.Adj v w\n    | .inl v, .inr a => v = a.1 ∧ a.2.2.val = 0\n    | .inr a, .inl v => v = a.1 ∧ a.2.2.val = 0\n    | .inr a, .inr b =>\n        a.1 = b.1 ∧ a.2.1.val = b.2.1.val ∧\n          (a.2.2.val + 1 = b.2.2.val ∨ b.2.2.val + 1 = a.2.2.val)\n  symm.symm := by\n    intro x y h\n    cases x <;> cases y\n    · exact h.symm\n    · exact h\n    · exact h\n    · exact ⟨h.1.symm, h.2.1.symm, h.2.2.symm⟩\n  loopless.irrefl := by\n    intro x\n    cases x with\n    | inl v => exact H.irrefl\n    | inr a => simp only [and_self, not_and, not_or]; omega\n\n/-- An extension of this particular copy, with all arms present simultaneously. -/\ndef GurvichKrncVyalyi.HasExtension {V W : Type} {H : SimpleGraph V} {G : SimpleGraph W}\n    (m : V → ℕ) (l : ℕ) (c : Copy H G) : Prop :=\n  ∃ e : Copy (GurvichKrncVyalyi.extensionGraph H m l) G, ∀ v, e (.inl v) = c v\n\n/-- Containment coincides with the original host, including adjacency. -/\ndef GurvichKrncVyalyi.Coincides {G S : GurvichKrncVyalyi.Host} (i : Copy G.graph S.graph) : Prop :=\n  Function.Surjective i ∧ ∀ x y, S.graph.Adj (i x) (i y) → G.graph.Adj x y\n\n/-- A growth minimizes the total edge count among all finite containing trees\nrealizing the extension of the specified copy. -/\ndef GurvichKrncVyalyi.MinimumGrowth {V : Type} {H : SimpleGraph V} (m : V → ℕ) (l : ℕ)\n    {G : GurvichKrncVyalyi.Host} (c : Copy H G.graph) {S : GurvichKrncVyalyi.Host} (i : Copy G.graph S.graph) : Prop :=\n  GurvichKrncVyalyi.HasExtension m l (i.comp c) ∧\n    ∀ (R : GurvichKrncVyalyi.Host) (j : Copy G.graph R.graph), GurvichKrncVyalyi.HasExtension m l (j.comp c) →\n      Nat.card S.graph.edgeSet ≤ Nat.card R.graph.edgeSet\n\n/-- Deadness quantifies over every minimum growth, with its containing map. -/\ndef GurvichKrncVyalyi.Dead {V : Type} {H : SimpleGraph V} (m : V → ℕ) (l : ℕ)\n    {G : GurvichKrncVyalyi.Host} (c : Copy H G.graph) : Prop :=\n  ∀ (S : GurvichKrncVyalyi.Host) (i : Copy G.graph S.graph), GurvichKrncVyalyi.MinimumGrowth m l c i → GurvichKrncVyalyi.Coincides i\n\n/-- A confining host admits a copy and kills all copies and multiplicity placements. -/\ndef GurvichKrncVyalyi.Confining {V : Type} (H : SimpleGraph V) (m : V → ℕ) (l : ℕ) (S : GurvichKrncVyalyi.Host) : Prop :=\n  Nonempty (Copy H S.graph) ∧ ∀ c : Copy H S.graph, GurvichKrncVyalyi.Dead m l c\n\n/-- Total confinement preserves each arbitrary initial finite tree by a copy. -/\ndef GurvichKrncVyalyi.TotallyConfined {V : Type} (H : SimpleGraph V) (m : V → ℕ) (l : ℕ) : Prop :=\n  ∀ (T : GurvichKrncVyalyi.Host), Nonempty (Copy H T.graph) →\n    ∃ S : GurvichKrncVyalyi.Host, Nonempty (Copy T.graph S.graph) ∧ GurvichKrncVyalyi.Confining H m l S\n\n/-- The full ordinary-amoeba Conjecture 1, including zero length and multiplicities. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (H : SimpleGraph V) (_hH : H.IsTree) (m : V → ℕ) (l : ℕ),\n    (∑ v, m v) + 2 < H.maxDegree → GurvichKrncVyalyi.TotallyConfined H m l\n",
+    "state": "preparing",
+    "target_digest": "323c60541732f71cee052880d20d9093a87ea8743c4f0ff90f042e124ed3d556"
+  },
+  "target_id": "proposition"
+}
